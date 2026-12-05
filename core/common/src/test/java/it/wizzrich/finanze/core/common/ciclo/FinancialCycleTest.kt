@@ -68,4 +68,27 @@ class FinancialCycleTest {
         assertThat(ciclo.contiene(LocalDate.of(2026, 11, 19))).isFalse()
         assertThat(ciclo.contiene(LocalDate.of(2026, 12, 20))).isFalse()
     }
+
+    @Test
+    fun parse_giorno_del_mese_accetta_1_e_28() {
+        assertThat(FinancialCycle.parseGiornoDelMese("1")).isEqualTo(1)
+        assertThat(FinancialCycle.parseGiornoDelMese("28")).isEqualTo(28)
+        assertThat(FinancialCycle.parseGiornoDelMese(" 15 ")).isEqualTo(15)
+    }
+
+    @Test
+    fun parse_giorno_del_mese_rifiuta_vuoto_e_fuori_range() {
+        assertThat(FinancialCycle.parseGiornoDelMese("")).isNull()
+        assertThat(FinancialCycle.parseGiornoDelMese("abc")).isNull()
+        assertThat(FinancialCycle.parseGiornoDelMese("0")).isNull()
+        assertThat(FinancialCycle.parseGiornoDelMese("29")).isNull()
+        assertThat(FinancialCycle.parseGiornoDelMese("31")).isNull()
+    }
+
+    @Test
+    fun filtra_input_giorno_solo_cifre_max_due() {
+        assertThat(FinancialCycle.filtraInputGiorno("")).isEmpty()
+        assertThat(FinancialCycle.filtraInputGiorno("3a1")).isEqualTo("31")
+        assertThat(FinancialCycle.filtraInputGiorno("281")).isEqualTo("28")
+    }
 }

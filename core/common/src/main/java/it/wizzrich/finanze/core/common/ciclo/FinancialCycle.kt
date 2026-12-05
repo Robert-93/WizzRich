@@ -29,6 +29,20 @@ data class FinancialCycle(
         fun validaPayday(giorno: Int): Boolean =
             giorno in PAYDAY_MIN..PAYDAY_MAX
 
+        /** Stesso intervallo di [validaPayday]: usato anche per giorno addebito mutuo/finanziamenti. */
+        fun validaGiornoDelMese(giorno: Int): Boolean = validaPayday(giorno)
+
+        /**
+         * Interpreta l'input utente di un giorno del mese (1–28).
+         * Restituisce null se vuoto, non numerico o fuori intervallo (es. 29–31).
+         */
+        fun parseGiornoDelMese(testo: String): Int? =
+            testo.trim().toIntOrNull()?.takeIf(::validaGiornoDelMese)
+
+        /** Tiene solo cifre, max 2 caratteri — permette campo vuoto durante la digitazione. */
+        fun filtraInputGiorno(testo: String): String =
+            testo.filter { it.isDigit() }.take(2)
+
         /**
          * Calcola il ciclo che contiene [riferimento] dato [paydayDay].
          *
