@@ -72,7 +72,7 @@ fun OnboardingRoute(
 @Composable
 fun OnboardingScreen(
     state: OnboardingUiState,
-    onPayday: (Int) -> Unit,
+    onPayday: (String) -> Unit,
     onStipendio: (String) -> Unit,
     onNomeConto: (String) -> Unit,
     onTipoConto: (TipoConto) -> Unit,
@@ -81,7 +81,7 @@ fun OnboardingScreen(
     onTipoDebito: (TipoDebito) -> Unit,
     onResiduo: (String) -> Unit,
     onRata: (String) -> Unit,
-    onGiornoAddebito: (Int) -> Unit,
+    onGiornoAddebito: (String) -> Unit,
     onAggiungiDebito: () -> Unit,
     onNomeObiettivo: (String) -> Unit,
     onObiettivoImporto: (String) -> Unit,
@@ -112,9 +112,10 @@ fun OnboardingScreen(
             0 -> {
                 Text("Giorno di accredito stipendio", style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
-                    value = state.paydayDay.toString(),
-                    onValueChange = { raw -> raw.toIntOrNull()?.let(onPayday) },
+                    value = state.paydayTesto,
+                    onValueChange = onPayday,
                     label = { Text("Giorno (1–28)") },
+                    supportingText = { Text("Solo giorni 1–28, per evitare mesi corti") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -167,9 +168,10 @@ fun OnboardingScreen(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
-                    value = state.giornoAddebito.toString(),
-                    onValueChange = { raw -> raw.toIntOrNull()?.let(onGiornoAddebito) },
-                    label = { Text("Giorno addebito") },
+                    value = state.giornoAddebitoTesto,
+                    onValueChange = onGiornoAddebito,
+                    label = { Text("Giorno addebito (1–28)") },
+                    supportingText = { Text("Giorno del mese in cui viene addebitata la rata") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
                 )
