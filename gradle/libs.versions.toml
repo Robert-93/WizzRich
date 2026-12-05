@@ -1,7 +1,9 @@
 [versions]
-agp = "8.7.3"
-kotlin = "2.0.21"
-ksp = "2.0.21-1.0.28"
+# Matrix: AGP 8.13.2 + Gradle 8.13 needs Kotlin/KSP 2.2.x (not 2.0.x).
+# Half-upgrading AGP alone caused :data:kspDebugKotlin Buffer underflow + IDE libs sync failure.
+agp = "8.13.2"
+kotlin = "2.2.21"
+ksp = "2.2.21-2.0.5"
 compileSdk = "35"
 minSdk = "26"
 targetSdk = "35"
@@ -10,9 +12,9 @@ lifecycle = "2.8.7"
 activityCompose = "1.9.3"
 composeBom = "2024.10.01"
 navigation = "2.8.4"
-hilt = "2.52"
+hilt = "2.56.2"
 hiltNavigationCompose = "1.2.0"
-room = "2.6.1"
+room = "2.7.1"
 datastore = "1.1.1"
 coroutines = "1.9.0"
 serialization = "1.7.3"
@@ -67,7 +69,7 @@ turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso" }
-androidx-sqlite = { group = "androidx.sqlite", name = "sqlite", version = "2.4.0" }
+androidx-sqlite = { group = "androidx.sqlite", name = "sqlite", version = "2.5.1" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
