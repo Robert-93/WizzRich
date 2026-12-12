@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import it.wizzrich.finanze.core.designsystem.theme.RossoAllarme
+import it.wizzrich.finanze.core.designsystem.theme.VerdeOk
 import it.wizzrich.finanze.feature.home.viewmodel.HomeUiState
 import it.wizzrich.finanze.feature.home.viewmodel.HomeViewModel
 
@@ -56,20 +58,28 @@ fun HomeScreen(
         )
 
         Spacer(Modifier.height(24.dp))
-        Text("Disponibile nel ciclo", style = MaterialTheme.typography.titleMedium)
+        Text("Disponibile oggi", style = MaterialTheme.typography.titleMedium)
         Text(
-            state.disponibileLabel,
+            state.disponibileOggiLabel,
             style = MaterialTheme.typography.displayMedium,
             color = MaterialTheme.colorScheme.primary,
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            "Entrate − spese del ciclo (senza budget)",
+            "Spesa giornaliera sicura (disponibile − fisse in arrivo − risparmio) ÷ giorni",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
+        Spacer(Modifier.height(16.dp))
+        Text(
+            state.previsioneLabel,
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (state.previsionePositiva) VerdeOk else RossoAllarme,
+        )
+
         Spacer(Modifier.height(20.dp))
+        Text("Disponibile nel ciclo: ${state.disponibileCicloLabel}", style = MaterialTheme.typography.bodyLarge)
         Text("Speso: ${state.spesoLabel}", style = MaterialTheme.typography.bodyLarge)
         Text("Entrate: ${state.entrateLabel}", style = MaterialTheme.typography.bodyLarge)
 

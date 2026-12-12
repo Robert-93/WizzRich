@@ -10,6 +10,7 @@ import dagger.hilt.components.SingletonComponent
 import it.wizzrich.finanze.core.database.DatabaseSeeder
 import it.wizzrich.finanze.core.database.FinanzeDatabase
 import it.wizzrich.finanze.core.database.dao.AccountDao
+import it.wizzrich.finanze.core.database.dao.BudgetDao
 import it.wizzrich.finanze.core.database.dao.CategoryDao
 import it.wizzrich.finanze.core.database.dao.DebtDao
 import it.wizzrich.finanze.core.database.dao.IncomeDao
@@ -19,6 +20,7 @@ import it.wizzrich.finanze.core.database.dao.TransactionDao
 import it.wizzrich.finanze.core.database.security.DatabaseOpenHelperFactoryProvider
 import it.wizzrich.finanze.core.database.security.PlaintextDatabaseOpenHelperFactoryProvider
 import it.wizzrich.finanze.data.repository.AccountRepositoryImpl
+import it.wizzrich.finanze.data.repository.BudgetRepositoryImpl
 import it.wizzrich.finanze.data.repository.CategoryRepositoryImpl
 import it.wizzrich.finanze.data.repository.DebtRepositoryImpl
 import it.wizzrich.finanze.data.repository.IncomeRepositoryImpl
@@ -27,6 +29,7 @@ import it.wizzrich.finanze.data.repository.SavingGoalRepositoryImpl
 import it.wizzrich.finanze.data.repository.SettingsRepositoryImpl
 import it.wizzrich.finanze.data.repository.TransactionRepositoryImpl
 import it.wizzrich.finanze.domain.repository.AccountRepository
+import it.wizzrich.finanze.domain.repository.BudgetRepository
 import it.wizzrich.finanze.domain.repository.CategoryRepository
 import it.wizzrich.finanze.domain.repository.DebtRepository
 import it.wizzrich.finanze.domain.repository.IncomeRepository
@@ -63,6 +66,7 @@ object DatabaseModule {
     @Provides fun provideSavingGoalDao(db: FinanzeDatabase): SavingGoalDao = db.savingGoalDao()
     @Provides fun provideTransactionDao(db: FinanzeDatabase): TransactionDao = db.transactionDao()
     @Provides fun provideIncomeDao(db: FinanzeDatabase): IncomeDao = db.incomeDao()
+    @Provides fun provideBudgetDao(db: FinanzeDatabase): BudgetDao = db.budgetDao()
 }
 
 @Module
@@ -91,4 +95,7 @@ abstract class RepositoryModule {
 
     @Binds @Singleton
     abstract fun bindIncome(impl: IncomeRepositoryImpl): IncomeRepository
+
+    @Binds @Singleton
+    abstract fun bindBudget(impl: BudgetRepositoryImpl): BudgetRepository
 }

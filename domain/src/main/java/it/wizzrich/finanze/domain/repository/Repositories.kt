@@ -1,5 +1,6 @@
 package it.wizzrich.finanze.domain.repository
 
+import it.wizzrich.finanze.domain.model.Budget
 import it.wizzrich.finanze.domain.model.Categoria
 import it.wizzrich.finanze.domain.model.Conto
 import it.wizzrich.finanze.domain.model.Debito
@@ -70,5 +71,12 @@ interface IncomeRepository {
     fun osservaNelPeriodo(inizio: LocalDate, fine: LocalDate): Flow<List<Entrata>>
     fun osservaSommaNelPeriodo(inizio: LocalDate, fine: LocalDate): Flow<Long>
     suspend fun inserisci(entrata: Entrata): Long
+    suspend fun elimina(id: Long)
+}
+
+interface BudgetRepository {
+    fun osservaNelCiclo(cicloInizio: LocalDate): Flow<List<Budget>>
+    suspend fun getPerCategoriaNelCiclo(categoryId: Long, cicloInizio: LocalDate): Budget?
+    suspend fun upsert(budget: Budget): Long
     suspend fun elimina(id: Long)
 }

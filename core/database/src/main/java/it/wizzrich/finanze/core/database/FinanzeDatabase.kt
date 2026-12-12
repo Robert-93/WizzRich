@@ -8,6 +8,7 @@ import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
 import it.wizzrich.finanze.core.database.converter.Converters
 import it.wizzrich.finanze.core.database.dao.AccountDao
+import it.wizzrich.finanze.core.database.dao.BudgetDao
 import it.wizzrich.finanze.core.database.dao.CategoryDao
 import it.wizzrich.finanze.core.database.dao.DebtDao
 import it.wizzrich.finanze.core.database.dao.IncomeDao
@@ -64,6 +65,7 @@ abstract class FinanzeDatabase : RoomDatabase() {
     abstract fun savingGoalDao(): SavingGoalDao
     abstract fun transactionDao(): TransactionDao
     abstract fun incomeDao(): IncomeDao
+    abstract fun budgetDao(): BudgetDao
 
     companion object {
         const val NOME_DB = "finanze.db"
