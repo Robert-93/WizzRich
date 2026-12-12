@@ -19,7 +19,10 @@ data class HomeUiState(
     val cicloLabel: String = "",
     val onboardingCompletato: Boolean = true,
     val nomeUtente: String? = null,
-    val disponibileLabel: String = Money.ZERO.formatEuro(),
+    val disponibileOggiLabel: String = Money.ZERO.formatEuro(),
+    val disponibileCicloLabel: String = Money.ZERO.formatEuro(),
+    val previsioneLabel: String = "",
+    val previsionePositiva: Boolean = true,
     val spesoLabel: String = Money.ZERO.formatEuro(),
     val entrateLabel: String = Money.ZERO.formatEuro(),
     val giorniAlProssimoPayday: Int = 0,
@@ -35,11 +38,20 @@ class HomeViewModel @Inject constructor(
 
     val state: StateFlow<HomeUiState> = calcolaRiepilogo()
         .map { r ->
+            val previsione = r.previsioneFineCicloCents
+            val previsioneLabel = if (previsione >= 0) {
+                "Con questo ritmo chiuderai a +${Money(previsione).formatEuro()}"
+            } else {
+                "Con questo ritmo chiuderai a −${Money(-previsione).formatEuro()}"
+            }
             HomeUiState(
                 cicloLabel = r.cicloLabel,
                 onboardingCompletato = r.onboardingCompletato,
                 nomeUtente = r.nomeUtente,
-                disponibileLabel = Money(r.disponibileCents).formatEuro(),
+                disponibileOggiLabel = Money(r.disponibileOggiCents).formatEuro(),
+                disponibileCicloLabel = Money(r.disponibileCents).formatEuro(),
+                previsioneLabel = previsioneLabel,
+                previsionePositiva = previsione >= 0,
                 spesoLabel = Money(r.spesoCents).formatEuro(),
                 entrateLabel = Money(r.entrateCents).formatEuro(),
                 giorniAlProssimoPayday = r.giorniAlProssimoPayday,

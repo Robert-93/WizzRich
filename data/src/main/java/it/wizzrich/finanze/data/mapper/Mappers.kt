@@ -1,6 +1,7 @@
 package it.wizzrich.finanze.data.mapper
 
 import it.wizzrich.finanze.core.database.entity.AccountEntity
+import it.wizzrich.finanze.core.database.entity.BudgetEntity
 import it.wizzrich.finanze.core.database.entity.CategoryEntity
 import it.wizzrich.finanze.core.database.entity.DebtEntity
 import it.wizzrich.finanze.core.database.entity.IncomeEntity
@@ -8,12 +9,14 @@ import it.wizzrich.finanze.core.database.entity.SavingGoalEntity
 import it.wizzrich.finanze.core.database.entity.SettingsEntity
 import it.wizzrich.finanze.core.database.entity.TransactionEntity
 import it.wizzrich.finanze.core.database.enums.AccountType
+import it.wizzrich.finanze.core.database.enums.BudgetPeriod
 import it.wizzrich.finanze.core.database.enums.DebtStatus
 import it.wizzrich.finanze.core.database.enums.DebtType
 import it.wizzrich.finanze.core.database.enums.ExpenseKind
 import it.wizzrich.finanze.core.database.enums.IncomeType
 import it.wizzrich.finanze.core.database.enums.SavingGoalKind
 import it.wizzrich.finanze.core.database.enums.TransactionType
+import it.wizzrich.finanze.domain.model.Budget
 import it.wizzrich.finanze.domain.model.Categoria
 import it.wizzrich.finanze.domain.model.Conto
 import it.wizzrich.finanze.domain.model.Debito
@@ -222,4 +225,29 @@ fun ObiettivoRisparmio.toEntity(now: Instant = Instant.now()): SavingGoalEntity 
     completato = completato,
     creatoIl = now,
     aggiornatoIl = now,
+)
+
+fun BudgetEntity.toDomain(): Budget = Budget(
+    id = id,
+    categoryId = categoryId,
+    cicloInizio = cicloInizio,
+    cicloFine = cicloFine,
+    limiteCents = limiteCents,
+    creatoIl = creatoIl,
+    aggiornatoIl = aggiornatoIl,
+)
+
+fun Budget.toEntity(
+    id: Long = this.id,
+    creatoIl: Instant = this.creatoIl,
+    aggiornatoIl: Instant = this.aggiornatoIl,
+): BudgetEntity = BudgetEntity(
+    id = id,
+    categoryId = categoryId,
+    cicloInizio = cicloInizio,
+    cicloFine = cicloFine,
+    limiteCents = limiteCents,
+    periodo = BudgetPeriod.CICLO_FINANZIARIO,
+    creatoIl = creatoIl,
+    aggiornatoIl = aggiornatoIl,
 )

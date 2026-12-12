@@ -1,5 +1,6 @@
 package it.wizzrich.finanze.domain.model
 
+import it.wizzrich.finanze.domain.budget.LivelloAlertBudget
 import java.time.Instant
 import java.time.LocalDate
 
@@ -131,8 +132,58 @@ data class RiepilogoDashboard(
     val entrateCents: Long,
     val spesoCents: Long,
     val disponibileCents: Long,
+    /** Spesa giornaliera sicura (Fase 3). */
+    val disponibileOggiCents: Long = 0,
+    val previsioneFineCicloCents: Long = 0,
     val prossimoPayday: LocalDate,
     val giorniAlProssimoPayday: Int,
     val onboardingCompletato: Boolean,
     val nomeUtente: String?,
+)
+
+/** Budget di una categoria (o totale se categoryId null) per un ciclo. */
+data class Budget(
+    val id: Long = 0,
+    val categoryId: Long? = null,
+    val cicloInizio: LocalDate,
+    val cicloFine: LocalDate,
+    val limiteCents: Long,
+    val creatoIl: Instant = Instant.now(),
+    val aggiornatoIl: Instant = Instant.now(),
+)
+
+data class VoceBudgetCategoria(
+    val categoryId: Long,
+    val categoriaNome: String,
+    val limiteCents: Long?,
+    val spesoCents: Long,
+    val percentuale: Double,
+    val livello: LivelloAlertBudget,
+)
+
+data class AlertBudget(
+    val categoryId: Long,
+    val categoriaNome: String,
+    val percentuale: Double,
+    val livello: LivelloAlertBudget,
+    val messaggio: String,
+)
+
+/** Riepilogo completo budget + previsioni sul ciclo corrente. */
+data class RiepilogoBudget(
+    val cicloInizio: LocalDate,
+    val cicloFine: LocalDate,
+    val cicloLabel: String,
+    val paydayDay: Int,
+    val entrateCents: Long,
+    val spesoCents: Long,
+    val disponibileCicloCents: Long,
+    val speseFisseInArrivoCents: Long,
+    val quotaRisparmioCents: Long,
+    val giorniRimanenti: Int,
+    val disponibileOggiCents: Long,
+    val previsioneFineCicloCents: Long,
+    val voci: List<VoceBudgetCategoria>,
+    val alert: List<AlertBudget>,
+    val stipendioMedioCents: Long?,
 )

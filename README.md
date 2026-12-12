@@ -6,9 +6,9 @@ App Android offline-first per la gestione delle finanze personali.
 - **Min SDK:** 26
 - **Stack:** Kotlin, Jetpack Compose, Material 3, Hilt, Room, DataStore, Navigation, Ktor (dichiarato)
 
-## Fase 2 — Core
+## Fase 3 — Budget e previsioni
 
-Entrate, spese (aggiunta rapida), categorie (seed + CRUD leggero), ciclo finanziario 20→19, dashboard base (disponibile / speso / prossimo payday). Toolchain: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.5.
+Budget per categoria sul ciclo finanziario, «disponibile oggi», avvisi 80%/100%, previsione fine ciclo, tab Budget reale. Home aggiornata con spesa giornaliera sicura. Toolchain: AGP 8.13.2, Gradle 8.13, Kotlin 2.2.21, KSP 2.2.21-2.0.5.
 
 ### Build
 

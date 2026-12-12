@@ -23,7 +23,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import it.wizzrich.finanze.feature.budget.navigation.BudgetRoute
-import it.wizzrich.finanze.feature.budget.ui.BudgetStubScreen
+import it.wizzrich.finanze.feature.budget.ui.BudgetRoute as BudgetScreenRoute
 import it.wizzrich.finanze.feature.coach.navigation.CoachRoute
 import it.wizzrich.finanze.feature.coach.ui.CoachStubScreen
 import it.wizzrich.finanze.feature.debts.navigation.DebtsRoute
@@ -192,7 +192,7 @@ fun WizzRichNavHost(
             composable(TransactionsRoute.CATEGORIE) {
                 CategorieRoute()
             }
-            composable(BudgetRoute.ROOT) { BudgetStubScreen() }
+            composable(BudgetRoute.ROOT) { BudgetScreenRoute() }
             composable(DebtsRoute.ROOT) { DebtsStubScreen() }
             composable(SavingsRoute.ROOT) { SavingsStubScreen() }
             composable(WealthRoute.ROOT) { WealthStubScreen() }
