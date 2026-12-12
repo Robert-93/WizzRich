@@ -39,7 +39,12 @@ import it.wizzrich.finanze.feature.savings.ui.SavingsStubScreen
 import it.wizzrich.finanze.feature.settings.navigation.SettingsRoute
 import it.wizzrich.finanze.feature.settings.ui.SettingsRoute as SettingsScreenRoute
 import it.wizzrich.finanze.feature.transactions.navigation.TransactionsRoute
-import it.wizzrich.finanze.feature.transactions.ui.TransactionsStubScreen
+import it.wizzrich.finanze.feature.transactions.ui.AggiungiEntrataRoute
+import it.wizzrich.finanze.feature.transactions.ui.AggiungiSpesaRoute
+import it.wizzrich.finanze.feature.transactions.ui.CategorieRoute
+import it.wizzrich.finanze.feature.transactions.ui.EntrateRoute
+import it.wizzrich.finanze.feature.transactions.ui.SpeseRoute
+import it.wizzrich.finanze.feature.transactions.ui.TransactionsHubScreen
 import it.wizzrich.finanze.feature.wealth.navigation.WealthRoute
 import it.wizzrich.finanze.feature.wealth.ui.WealthStubScreen
 
@@ -82,7 +87,11 @@ fun WizzRichNavHost(
                 NavigationBar {
                     (destinazioniPrimarie + destinazioniStub).forEach { dest ->
                         NavigationBarItem(
-                            selected = current?.hierarchy?.any { it.route == dest.route } == true,
+                            selected = current?.hierarchy?.any {
+                                it.route == dest.route ||
+                                    (dest.route == TransactionsRoute.ROOT &&
+                                        it.route?.startsWith("transactions") == true)
+                            } == true,
                             onClick = {
                                 navController.navigate(dest.route) {
                                     popUpTo(navController.graph.findStartDestination().id) {
@@ -142,7 +151,47 @@ fun WizzRichNavHost(
                     },
                 )
             }
-            composable(TransactionsRoute.ROOT) { TransactionsStubScreen() }
+            composable(TransactionsRoute.ROOT) {
+                TransactionsHubScreen(
+                    onSpese = { navController.navigate(TransactionsRoute.SPESE) },
+                    onEntrate = { navController.navigate(TransactionsRoute.ENTRATE) },
+                    onCategorie = { navController.navigate(TransactionsRoute.CATEGORIE) },
+                    onAggiungiSpesa = { navController.navigate(TransactionsRoute.AGGIUNGI_SPESA) },
+                )
+            }
+            composable(TransactionsRoute.SPESE) {
+                SpeseRoute(
+                    onAggiungi = { navController.navigate(TransactionsRoute.AGGIUNGI_SPESA) },
+                )
+            }
+            composable(TransactionsRoute.ENTRATE) {
+                EntrateRoute(
+                    onAggiungi = { navController.navigate(TransactionsRoute.AGGIUNGI_ENTRATA) },
+                )
+            }
+            composable(TransactionsRoute.AGGIUNGI_SPESA) {
+                AggiungiSpesaRoute(
+                    onSalvato = {
+                        navController.popBackStack()
+                        navController.navigate(TransactionsRoute.SPESE) {
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
+            composable(TransactionsRoute.AGGIUNGI_ENTRATA) {
+                AggiungiEntrataRoute(
+                    onSalvato = {
+                        navController.popBackStack()
+                        navController.navigate(TransactionsRoute.ENTRATE) {
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
+            composable(TransactionsRoute.CATEGORIE) {
+                CategorieRoute()
+            }
             composable(BudgetRoute.ROOT) { BudgetStubScreen() }
             composable(DebtsRoute.ROOT) { DebtsStubScreen() }
             composable(SavingsRoute.ROOT) { SavingsStubScreen() }

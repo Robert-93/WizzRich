@@ -23,4 +23,13 @@ interface CategoryDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(category: CategoryEntity): Long
+
+    @Query("SELECT * FROM categories WHERE id = :id")
+    suspend fun getById(id: Long): CategoryEntity?
+
+    @Query("DELETE FROM categories WHERE id = :id AND sistema = 0")
+    suspend fun deleteNonSistema(id: Long): Int
+
+    @Query("SELECT COALESCE(MAX(ordine), 0) FROM categories WHERE parentId IS NULL")
+    suspend fun maxOrdineParent(): Int
 }

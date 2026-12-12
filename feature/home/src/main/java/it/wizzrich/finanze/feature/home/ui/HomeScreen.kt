@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,6 +38,7 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.Top,
     ) {
@@ -51,12 +54,32 @@ fun HomeScreen(
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.primary,
         )
-        Spacer(Modifier.height(8.dp))
+
+        Spacer(Modifier.height(24.dp))
+        Text("Disponibile nel ciclo", style = MaterialTheme.typography.titleMedium)
         Text(
-            "La dashboard completa arriverà nelle prossime fasi. Per ora hai le fondamenta: ciclo finanziario, dati e navigazione.",
-            style = MaterialTheme.typography.bodyLarge,
+            state.disponibileLabel,
+            style = MaterialTheme.typography.displayMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Entrate − spese del ciclo (senza budget)",
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+
+        Spacer(Modifier.height(20.dp))
+        Text("Speso: ${state.spesoLabel}", style = MaterialTheme.typography.bodyLarge)
+        Text("Entrate: ${state.entrateLabel}", style = MaterialTheme.typography.bodyLarge)
+
+        Spacer(Modifier.height(20.dp))
+        Text("Prossimo stipendio", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "${state.prossimoPaydayLabel} · tra ${state.giorniAlProssimoPayday} giorni",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+
         if (!state.onboardingCompletato) {
             Spacer(Modifier.height(24.dp))
             Button(onClick = onCompletaProfilo, modifier = Modifier.fillMaxWidth()) {

@@ -3,22 +3,32 @@ package it.wizzrich.finanze.data.mapper
 import it.wizzrich.finanze.core.database.entity.AccountEntity
 import it.wizzrich.finanze.core.database.entity.CategoryEntity
 import it.wizzrich.finanze.core.database.entity.DebtEntity
+import it.wizzrich.finanze.core.database.entity.IncomeEntity
 import it.wizzrich.finanze.core.database.entity.SavingGoalEntity
 import it.wizzrich.finanze.core.database.entity.SettingsEntity
+import it.wizzrich.finanze.core.database.entity.TransactionEntity
 import it.wizzrich.finanze.core.database.enums.AccountType
 import it.wizzrich.finanze.core.database.enums.DebtStatus
 import it.wizzrich.finanze.core.database.enums.DebtType
+import it.wizzrich.finanze.core.database.enums.ExpenseKind
+import it.wizzrich.finanze.core.database.enums.IncomeType
 import it.wizzrich.finanze.core.database.enums.SavingGoalKind
+import it.wizzrich.finanze.core.database.enums.TransactionType
 import it.wizzrich.finanze.domain.model.Categoria
 import it.wizzrich.finanze.domain.model.Conto
 import it.wizzrich.finanze.domain.model.Debito
+import it.wizzrich.finanze.domain.model.Entrata
 import it.wizzrich.finanze.domain.model.Impostazioni
+import it.wizzrich.finanze.domain.model.Movimento
 import it.wizzrich.finanze.domain.model.ObiettivoRisparmio
 import it.wizzrich.finanze.domain.model.StatoDebito
 import it.wizzrich.finanze.domain.model.TemaPreferenza
 import it.wizzrich.finanze.domain.model.TipoConto
 import it.wizzrich.finanze.domain.model.TipoDebito
+import it.wizzrich.finanze.domain.model.TipoEntrata
+import it.wizzrich.finanze.domain.model.TipoMovimento
 import it.wizzrich.finanze.domain.model.TipoObiettivo
+import it.wizzrich.finanze.domain.model.TipoSpesa
 import java.time.Instant
 
 fun SettingsEntity.toDomain(): Impostazioni = Impostazioni(
@@ -80,6 +90,74 @@ fun CategoryEntity.toDomain(): Categoria = Categoria(
     perEntrate = perEntrate,
     sistema = sistema,
     ordine = ordine,
+)
+
+fun Categoria.toEntity(): CategoryEntity = CategoryEntity(
+    id = id,
+    nome = nome,
+    parentId = parentId,
+    icona = icona,
+    coloreHex = coloreHex,
+    perUscite = perUscite,
+    perEntrate = perEntrate,
+    sistema = sistema,
+    ordine = ordine,
+)
+
+fun TransactionEntity.toDomain(): Movimento = Movimento(
+    id = id,
+    accountId = accountId,
+    categoryId = categoryId,
+    tipo = TipoMovimento.valueOf(tipo.name),
+    importoCents = importoCents,
+    data = data,
+    nota = nota,
+    tipoSpesa = expenseKind?.let { TipoSpesa.valueOf(it.name) },
+    recurringRuleId = recurringRuleId,
+    transferPeerId = transferPeerId,
+    creatoIl = creatoIl,
+    aggiornatoIl = aggiornatoIl,
+)
+
+fun Movimento.toEntity(): TransactionEntity = TransactionEntity(
+    id = id,
+    accountId = accountId,
+    categoryId = categoryId,
+    tipo = TransactionType.valueOf(tipo.name),
+    importoCents = importoCents,
+    data = data,
+    nota = nota,
+    expenseKind = tipoSpesa?.let { ExpenseKind.valueOf(it.name) },
+    recurringRuleId = recurringRuleId,
+    transferPeerId = transferPeerId,
+    creatoIl = creatoIl,
+    aggiornatoIl = aggiornatoIl,
+)
+
+fun IncomeEntity.toDomain(): Entrata = Entrata(
+    id = id,
+    accountId = accountId,
+    tipo = TipoEntrata.valueOf(tipo.name),
+    importoCents = importoCents,
+    dataAccredito = dataAccredito,
+    cicloInizio = cicloInizio,
+    nota = nota,
+    transactionId = transactionId,
+    creatoIl = creatoIl,
+    aggiornatoIl = aggiornatoIl,
+)
+
+fun Entrata.toEntity(): IncomeEntity = IncomeEntity(
+    id = id,
+    accountId = accountId,
+    tipo = IncomeType.valueOf(tipo.name),
+    importoCents = importoCents,
+    dataAccredito = dataAccredito,
+    cicloInizio = cicloInizio,
+    nota = nota,
+    transactionId = transactionId,
+    creatoIl = creatoIl,
+    aggiornatoIl = aggiornatoIl,
 )
 
 fun DebtEntity.toDomain(): Debito = Debito(

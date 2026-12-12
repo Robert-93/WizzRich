@@ -12,22 +12,28 @@ import it.wizzrich.finanze.core.database.FinanzeDatabase
 import it.wizzrich.finanze.core.database.dao.AccountDao
 import it.wizzrich.finanze.core.database.dao.CategoryDao
 import it.wizzrich.finanze.core.database.dao.DebtDao
+import it.wizzrich.finanze.core.database.dao.IncomeDao
 import it.wizzrich.finanze.core.database.dao.SavingGoalDao
 import it.wizzrich.finanze.core.database.dao.SettingsDao
+import it.wizzrich.finanze.core.database.dao.TransactionDao
 import it.wizzrich.finanze.core.database.security.DatabaseOpenHelperFactoryProvider
 import it.wizzrich.finanze.core.database.security.PlaintextDatabaseOpenHelperFactoryProvider
 import it.wizzrich.finanze.data.repository.AccountRepositoryImpl
 import it.wizzrich.finanze.data.repository.CategoryRepositoryImpl
 import it.wizzrich.finanze.data.repository.DebtRepositoryImpl
+import it.wizzrich.finanze.data.repository.IncomeRepositoryImpl
 import it.wizzrich.finanze.data.repository.OnboardingRepositoryImpl
 import it.wizzrich.finanze.data.repository.SavingGoalRepositoryImpl
 import it.wizzrich.finanze.data.repository.SettingsRepositoryImpl
+import it.wizzrich.finanze.data.repository.TransactionRepositoryImpl
 import it.wizzrich.finanze.domain.repository.AccountRepository
 import it.wizzrich.finanze.domain.repository.CategoryRepository
 import it.wizzrich.finanze.domain.repository.DebtRepository
+import it.wizzrich.finanze.domain.repository.IncomeRepository
 import it.wizzrich.finanze.domain.repository.OnboardingRepository
 import it.wizzrich.finanze.domain.repository.SavingGoalRepository
 import it.wizzrich.finanze.domain.repository.SettingsRepository
+import it.wizzrich.finanze.domain.repository.TransactionRepository
 import javax.inject.Singleton
 
 @Module
@@ -55,6 +61,8 @@ object DatabaseModule {
     @Provides fun provideCategoryDao(db: FinanzeDatabase): CategoryDao = db.categoryDao()
     @Provides fun provideDebtDao(db: FinanzeDatabase): DebtDao = db.debtDao()
     @Provides fun provideSavingGoalDao(db: FinanzeDatabase): SavingGoalDao = db.savingGoalDao()
+    @Provides fun provideTransactionDao(db: FinanzeDatabase): TransactionDao = db.transactionDao()
+    @Provides fun provideIncomeDao(db: FinanzeDatabase): IncomeDao = db.incomeDao()
 }
 
 @Module
@@ -77,4 +85,10 @@ abstract class RepositoryModule {
 
     @Binds @Singleton
     abstract fun bindOnboarding(impl: OnboardingRepositoryImpl): OnboardingRepository
+
+    @Binds @Singleton
+    abstract fun bindTransaction(impl: TransactionRepositoryImpl): TransactionRepository
+
+    @Binds @Singleton
+    abstract fun bindIncome(impl: IncomeRepositoryImpl): IncomeRepository
 }
