@@ -39,7 +39,7 @@ class ApplicaBudget503020 @Inject constructor(
                 return Risultato(
                     applicati = 0,
                     baseCents = 0L,
-                    messaggioErrore = "Aggiungi un’entrata o lo stipendio medio per suggerire i budget.",
+                    messaggioErrore = "Aggiungi un'entrata o lo stipendio medio per suggerire i budget.",
                 )
             }
         }

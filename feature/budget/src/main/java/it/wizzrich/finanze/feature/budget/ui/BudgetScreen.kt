@@ -198,7 +198,7 @@ fun BudgetScreen(
         if (state.voci.isEmpty()) {
             item {
                 Text(
-                    "Nessuna categoria spesa. Completa l’onboarding o aggiungi categorie.",
+                    "Nessuna categoria spesa. Completa l'onboarding o aggiungi categorie.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
