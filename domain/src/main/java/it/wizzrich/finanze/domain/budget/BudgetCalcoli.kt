@@ -22,7 +22,7 @@ object BudgetCalcoli {
 
     /**
      * Spesa giornaliera sicura =
-     * (disponibile − speseFisseInArrivo − quotaRisparmio) / giorniRimanenti.
+     * (disponibile - speseFisseInArrivo - quotaRisparmio) / giorniRimanenti.
      * Può essere negativa se già oltre budget «libero».
      */
     fun disponibileOggiCents(
@@ -39,7 +39,7 @@ object BudgetCalcoli {
     /**
      * Previsione saldo a fine ciclo al ritmo attuale di spesa.
      * spesoPrevisto = speso / giorniTrascorsi × giorniCiclo
-     * saldoPrevisto = entrate − spesoPrevisto
+     * saldoPrevisto = entrate - spesoPrevisto
      */
     fun previsioneFineCicloCents(
         entrateCents: Long,
@@ -68,7 +68,7 @@ object BudgetCalcoli {
     }
 
     /**
-     * Quota ciclo per un obiettivo: ceil((obiettivo − accumulato) / mesiRimanenti).
+     * Quota ciclo per un obiettivo: ceil((obiettivo - accumulato) / mesiRimanenti).
      * Senza data obiettivo → 0.
      */
     fun quotaRisparmioObiettivoCents(
@@ -90,7 +90,7 @@ object BudgetCalcoli {
 
     /**
      * Somma rate di debiti attivi il cui giorno di addebito cade in [oggi, cicloFine]
-     * all’interno del ciclo [cicloInizio, cicloFine].
+     * all'interno del ciclo [cicloInizio, cicloFine].
      */
     fun speseFisseDebitiInArrivoCents(
         rateAttive: List<RataDebitoInCiclo>,
@@ -142,7 +142,7 @@ object BudgetCalcoli {
 
     /**
      * Ripartizione 50/30/20: restituisce limite per categoria (id → cents).
-     * Quote residue per arrotondamento vanno all’ultima categoria del bucket.
+     * Quote residue per arrotondamento vanno all'ultima categoria del bucket.
      */
     fun ripartisci503020(
         baseCents: Long,

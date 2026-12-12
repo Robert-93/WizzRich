@@ -42,7 +42,7 @@ class HomeViewModel @Inject constructor(
             val previsioneLabel = if (previsione >= 0) {
                 "Con questo ritmo chiuderai a +${Money(previsione).formatEuro()}"
             } else {
-                "Con questo ritmo chiuderai a −${Money(-previsione).formatEuro()}"
+                "Con questo ritmo chiuderai a -${Money(-previsione).formatEuro()}"
             }
             HomeUiState(
                 cicloLabel = r.cicloLabel,

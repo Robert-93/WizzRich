@@ -19,8 +19,8 @@ import javax.inject.Inject
 
 /**
  * Osserva il riepilogo dashboard sul ciclo finanziario corrente.
- * Disponibile ciclo = entrate − spese.
- * Disponibile oggi = (disponibile − rate fisse in arrivo − quota risparmio) / giorni rimanenti.
+ * Disponibile ciclo = entrate - spese.
+ * Disponibile oggi = (disponibile - rate fisse in arrivo - quota risparmio) / giorni rimanenti.
  */
 class CalcolaRiepilogoDashboard @Inject constructor(
     private val settingsRepository: SettingsRepository,

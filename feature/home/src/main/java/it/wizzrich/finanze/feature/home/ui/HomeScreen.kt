@@ -66,7 +66,7 @@ fun HomeScreen(
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            "Spesa giornaliera sicura (disponibile − fisse in arrivo − risparmio) ÷ giorni",
+            "Spesa giornaliera sicura (disponibile - fisse in arrivo - risparmio) ÷ giorni",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
