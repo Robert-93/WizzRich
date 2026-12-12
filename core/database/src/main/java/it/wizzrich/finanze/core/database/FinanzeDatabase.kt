@@ -10,8 +10,10 @@ import it.wizzrich.finanze.core.database.converter.Converters
 import it.wizzrich.finanze.core.database.dao.AccountDao
 import it.wizzrich.finanze.core.database.dao.CategoryDao
 import it.wizzrich.finanze.core.database.dao.DebtDao
+import it.wizzrich.finanze.core.database.dao.IncomeDao
 import it.wizzrich.finanze.core.database.dao.SavingGoalDao
 import it.wizzrich.finanze.core.database.dao.SettingsDao
+import it.wizzrich.finanze.core.database.dao.TransactionDao
 import it.wizzrich.finanze.core.database.entity.AccountEntity
 import it.wizzrich.finanze.core.database.entity.AssetEntity
 import it.wizzrich.finanze.core.database.entity.BudgetEntity
@@ -60,6 +62,8 @@ abstract class FinanzeDatabase : RoomDatabase() {
     abstract fun categoryDao(): CategoryDao
     abstract fun debtDao(): DebtDao
     abstract fun savingGoalDao(): SavingGoalDao
+    abstract fun transactionDao(): TransactionDao
+    abstract fun incomeDao(): IncomeDao
 
     companion object {
         const val NOME_DB = "finanze.db"

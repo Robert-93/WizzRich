@@ -91,4 +91,17 @@ class FinancialCycleTest {
         assertThat(FinancialCycle.filtraInputGiorno("3a1")).isEqualTo("31")
         assertThat(FinancialCycle.filtraInputGiorno("281")).isEqualTo("28")
     }
+
+    @Test
+    fun prossimo_payday_e_inizio_ciclo_successivo() {
+        val ciclo = FinancialCycle.of(LocalDate.of(2026, 11, 28), paydayDay = 20)
+        assertThat(ciclo.prossimoPayday()).isEqualTo(LocalDate.of(2026, 12, 20))
+    }
+
+    @Test
+    fun giorni_al_prossimo_payday_dal_inizio_ciclo() {
+        val ciclo = FinancialCycle.of(LocalDate.of(2026, 11, 20), paydayDay = 20)
+        assertThat(ciclo.giorniAlProssimoPayday(LocalDate.of(2026, 11, 20))).isEqualTo(30)
+        assertThat(ciclo.giorniAlProssimoPayday(LocalDate.of(2026, 12, 19))).isEqualTo(1)
+    }
 }

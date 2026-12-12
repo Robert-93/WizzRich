@@ -87,3 +87,52 @@ data class DatiOnboarding(
     val obiettivo: ObiettivoRisparmio?,
     val completato: Boolean,
 )
+
+enum class TipoMovimento { USCITA, ENTRATA, TRASFERIMENTO }
+
+enum class TipoSpesa { FISSA, VARIABILE, IMPULSIVA }
+
+enum class TipoEntrata { STIPENDIO, EXTRA, ALTRO }
+
+data class Movimento(
+    val id: Long = 0,
+    val accountId: Long,
+    val categoryId: Long? = null,
+    val tipo: TipoMovimento,
+    val importoCents: Long,
+    val data: LocalDate,
+    val nota: String? = null,
+    val tipoSpesa: TipoSpesa? = null,
+    val recurringRuleId: Long? = null,
+    val transferPeerId: Long? = null,
+    val creatoIl: Instant = Instant.now(),
+    val aggiornatoIl: Instant = Instant.now(),
+)
+
+data class Entrata(
+    val id: Long = 0,
+    val accountId: Long,
+    val tipo: TipoEntrata,
+    val importoCents: Long,
+    val dataAccredito: LocalDate,
+    val cicloInizio: LocalDate,
+    val nota: String? = null,
+    val transactionId: Long? = null,
+    val creatoIl: Instant = Instant.now(),
+    val aggiornatoIl: Instant = Instant.now(),
+)
+
+/** Riepilogo base della dashboard sul ciclo corrente. */
+data class RiepilogoDashboard(
+    val cicloInizio: LocalDate,
+    val cicloFine: LocalDate,
+    val cicloLabel: String,
+    val paydayDay: Int,
+    val entrateCents: Long,
+    val spesoCents: Long,
+    val disponibileCents: Long,
+    val prossimoPayday: LocalDate,
+    val giorniAlProssimoPayday: Int,
+    val onboardingCompletato: Boolean,
+    val nomeUtente: String?,
+)

@@ -21,6 +21,16 @@ data class FinancialCycle(
         return "Ciclo ${inizio.format(fmt)} – ${fine.format(fmt)}"
     }
 
+    /** Prossimo giorno di accredito = inizio del ciclo successivo. */
+    fun prossimoPayday(): LocalDate = inizio.plusMonths(1)
+
+    /** Giorni rimanenti fino al prossimo payday (0 se oggi è payday del ciclo successivo). */
+    fun giorniAlProssimoPayday(oggi: LocalDate = LocalDate.now()): Int {
+        val prossimo = prossimoPayday()
+        val giorni = java.time.temporal.ChronoUnit.DAYS.between(oggi, prossimo).toInt()
+        return giorni.coerceAtLeast(0)
+    }
+
     companion object {
         const val PAYDAY_DEFAULT = 20
         const val PAYDAY_MIN = 1
